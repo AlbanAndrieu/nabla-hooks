@@ -264,7 +264,7 @@ pydantic==2.14.1
     #   fastapi-cloud-cli
     #   pydantic-extra-types
     #   pydantic-settings
-pydantic-core==2.50.1
+pydantic-core==2.50.5
     # via pydantic
 pydantic-extra-types==2.11.1
     # via fastapi
