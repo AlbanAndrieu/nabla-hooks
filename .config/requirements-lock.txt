@@ -258,7 +258,7 @@ pycodestyle==2.15.0
     # via flake8
 pycparser==3.12 ; implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
     # via cffi
-pydantic==2.14.1
+pydantic==2.14.4
     # via
     #   fastapi
     #   fastapi-cloud-cli
