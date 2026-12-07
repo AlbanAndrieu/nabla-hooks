@@ -8,3 +8,9 @@
 - [SSH inventory](https://github.com/AlbanAndrieu/ansible-workstation/pull/57).
 - Next: pin the reviewed hook revision in each consumer, then compare actual
   runtime evidence separately. No automatic global rollout.
+
+## CI acceptance
+
+- Python package passed. The shared lint workflow uses Biome 2.3.10, while
+  the base configuration requires 2.6.4. Align the pinned tool and schema
+  before acceptance; do not switch off the lint checks.

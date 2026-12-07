@@ -16,12 +16,12 @@ def bypass_lines(tree):
                 if keyword.arg in {"verify", "verify_ssl", "ssl"} and literal_false:
                     yield node.lineno
         if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant):
-            disables_hostname = any(
-                isinstance(target, ast.Attribute) and target.attr == "check_hostname"
-                for target in node.targets
-            )
-            if node.value.value is False and disables_hostname:
-                yield node.lineno
+            for target in node.targets:
+                is_hostname = isinstance(target, ast.Attribute)
+                is_hostname = is_hostname and target.attr == "check_hostname"
+                if node.value.value is False and is_hostname:
+                    yield node.lineno
+                    break
 
 
 def main(paths):
