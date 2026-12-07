@@ -1,27 +1,31 @@
 #!/usr/bin/env python3
-"""Flag explicit Python TLS verification bypasses. No source excerpts or network."""
+"""Flag explicit Python TLS verification bypasses without source excerpts."""
+
 import ast
 from pathlib import Path
 import sys
 
 
 def bypass_lines(tree):
+    """Yield the lines of explicit TLS verification bypass candidates."""
     for node in ast.walk(tree):
         if isinstance(node, ast.Call):
             for keyword in node.keywords:
-                if keyword.arg in {"verify", "verify_ssl", "ssl"} and (
-                    isinstance(keyword.value, ast.Constant) and keyword.value.value is False
-                ):
+                literal_false = isinstance(keyword.value, ast.Constant)
+                literal_false = literal_false and keyword.value.value is False
+                if keyword.arg in {"verify", "verify_ssl", "ssl"} and literal_false:
                     yield node.lineno
         if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant):
-            if node.value.value is False and any(
+            disables_hostname = any(
                 isinstance(target, ast.Attribute) and target.attr == "check_hostname"
                 for target in node.targets
-            ):
+            )
+            if node.value.value is False and disables_hostname:
                 yield node.lineno
 
 
 def main(paths):
+    """Return nonzero when source requires review; never execute Python source."""
     failed = False
     for name in paths:
         path = Path(name)

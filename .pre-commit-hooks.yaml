@@ -28,7 +28,7 @@
 
 - id: crypto-tls-verify
   name: Explicit TLS verification bypass review
-  description: Flag Python literal verify/verify_ssl/ssl=False and check_hostname=False
-  entry: pre_commit_hooks/crypto-tls-verify.py
+  description: Flag literal TLS verification bypasses in Python
+  entry: pre_commit_hooks/crypto_tls_verify.py
   language: script
   types: [python]

@@ -498,6 +498,3 @@ Prioritize based on:
 - **Low**: Nice-to-have features, optimizations
 
 Start with high-priority items and gather feedback before proceeding to lower-priority improvements.
-
-## CRYPTO-01 / H13
-See [crypto roadmap](docs/crypto-roadmap.md) for the opt-in source gate and integrated policy. Runtime/CI rollout NOT_RUN.
