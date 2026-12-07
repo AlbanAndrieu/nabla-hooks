@@ -25,3 +25,10 @@
   entry: hooks/validate_jira.py --tracker github
   language: python
   stages: [commit-msg]
+
+- id: crypto-tls-verify
+  name: Explicit TLS verification bypass review
+  description: Flag Python literal verify/verify_ssl/ssl=False and check_hostname=False
+  entry: pre_commit_hooks/crypto-tls-verify.py
+  language: script
+  types: [python]
