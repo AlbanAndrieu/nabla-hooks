@@ -53,6 +53,8 @@ max-complexity = 10
 # Opens the fixed https API_URL only.
 "hooks/get_linear.py" = ["S310"]
 "nabla/tools/*" = ["S602", "S607"]
+# Runs the hook under test with sys.executable and a fixed argv.
+"tests/test_crypto_tls_verify.py" = ["S603"]
 
 [format]
 line-ending = "lf"
