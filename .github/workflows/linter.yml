@@ -32,3 +32,6 @@ jobs:
           VALIDATE_TRIVY: false
           VALIDATE_JSON_PRETTIER: false
           VALIDATE_BIOME_FORMAT: false
+          # super-linter v8.3.2 embarque Biome 2.3 qui rejette biome.json (schéma 2.6) ;
+          # Biome est déjà exécuté en version épinglée par pre-commit.
+          VALIDATE_BIOME_LINT: false

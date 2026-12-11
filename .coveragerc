@@ -8,7 +8,9 @@ omit =
     .venv/*
 
 [report]
-include = hooks/*
+include =
+    hooks/*
+    pre_commit_hooks/*
 omit = hooks/tests/*
     # omit everything in /usr
     /tests/*

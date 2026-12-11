@@ -72,6 +72,19 @@ jobs:
         with:
           # Disabling shallow clone is recommended for improving relevancy of reporting
           fetch-depth: 0
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.14"
+          enable-cache: true
+      # Sonar lit output/coverage.xml (sonar-project.properties) : sans ce rapport,
+      # la couverture du nouveau code vaut 0 % et la quality gate échoue.
+      - name: Coverage report for Sonar
+        run: >-
+          uv sync --locked &&
+          uv run pytest --cov=hooks --cov=pre_commit_hooks
+          --cov-report=xml:output/coverage.xml
+          --junit-xml=output/pytest-report.xml -o junit_family=xunit1
       - name: SonarCloud Scan
         # You may pin to the exact commit or the version.
         uses: SonarSource/sonarqube-scan-action@v7.0.0

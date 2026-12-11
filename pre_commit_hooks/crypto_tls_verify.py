@@ -27,12 +27,18 @@ def bypass_lines(tree):
 def main(paths):
     """Return nonzero when source requires review; never execute Python source."""
     failed = False
+    # pre-commit lance le hook depuis la racine du dépôt : tout chemin hors de
+    # cette racine (../, absolu, lien) est refusé avant lecture.
+    root = Path.cwd().resolve()
     for name in paths:
         path = Path(name)
         try:
-            if path.is_symlink() or path.stat().st_size > 2 * 1024 * 1024:
+            resolved = path.resolve()
+            if not resolved.is_relative_to(root) or path.is_symlink():
+                raise ValueError("path outside repository")
+            if resolved.stat().st_size > 2 * 1024 * 1024:
                 raise ValueError("unreviewable source")
-            lines = sorted(set(bypass_lines(ast.parse(path.read_bytes()))))
+            lines = sorted(set(bypass_lines(ast.parse(resolved.read_bytes()))))
         except (OSError, SyntaxError, ValueError):
             print(f"{path}: CRYPTO_REVIEW_REQUIRED")
             failed = True
