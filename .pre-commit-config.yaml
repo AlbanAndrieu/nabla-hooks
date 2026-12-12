@@ -405,9 +405,9 @@ repos:
   - repo: https://github.com/zricethezav/gitleaks
     rev: v8.30.1
     hooks:
-      - id: gitleaks-docker
-        name: "🔒 🐳 security · Detect hardcoded secrets"
-        entry: zricethezav/gitleaks protect --verbose --redact --staged
+      # Hook natif (Go) : le conteneur super-linter n'a pas Docker pour gitleaks-docker.
+      - id: gitleaks
+        name: "🔒 security · Detect hardcoded secrets"
 
     ### Ansible ###
     # Disable because too slow

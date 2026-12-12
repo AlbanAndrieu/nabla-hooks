@@ -10,6 +10,7 @@ from pathlib import Path
 
 HOOK = Path(__file__).resolve().parents[1] / "pre_commit_hooks/crypto_tls_verify.py"
 _spec = importlib.util.spec_from_file_location("crypto_tls_verify", HOOK)
+assert _spec is not None and _spec.loader is not None  # nosec B101
 crypto_tls_verify = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(crypto_tls_verify)
 
@@ -18,9 +19,7 @@ class TestCryptoTLSVerify(unittest.TestCase):
     """Test rejection and acceptance with synthetic Python source."""
 
     def setUp(self):
-        temp = tempfile.TemporaryDirectory()
-        self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name)
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         cwd = Path.cwd()
         self.addCleanup(os.chdir, cwd)
         os.chdir(self.root)

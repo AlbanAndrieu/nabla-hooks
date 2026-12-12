@@ -11,14 +11,13 @@ def bypass_lines(tree):
     for node in ast.walk(tree):
         if isinstance(node, ast.Call):
             for keyword in node.keywords:
-                literal_false = isinstance(keyword.value, ast.Constant)
-                literal_false = literal_false and keyword.value.value is False
+                value = keyword.value
+                literal_false = isinstance(value, ast.Constant) and value.value is False
                 if keyword.arg in {"verify", "verify_ssl", "ssl"} and literal_false:
                     yield node.lineno
         if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant):
             for target in node.targets:
-                is_hostname = isinstance(target, ast.Attribute)
-                is_hostname = is_hostname and target.attr == "check_hostname"
+                is_hostname = isinstance(target, ast.Attribute) and target.attr == "check_hostname"
                 if node.value.value is False and is_hostname:
                     yield node.lineno
                     break
