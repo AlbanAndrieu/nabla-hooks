@@ -18,7 +18,7 @@ We take the security of nabla-hooks seriously. If you believe you have found a s
 
 **Please do not report security vulnerabilities through public GitHub issues.**
 
-Instead, please report them via email to: **alban.andrieu@free.fr**
+Instead, please report them via email to: **<alban.andrieu@free.fr>**
 
 Include the following information:
 
@@ -55,19 +55,22 @@ When using nabla-hooks, follow these security best practices:
 
 1. **Keep Updated**: Always use the latest version
 2. **Review Configuration**: Regularly review your configuration files
-3. **Secure Credentials**: Never commit JIRA credentials or tokens to version control
+3. **Secure Credentials**: Never commit Jira credentials or tokens to version control
 4. **Use Environment Variables**: Store sensitive data in environment variables
 5. **Validate Inputs**: Be cautious with user-provided commit messages
 
 ### Credential Management
 
-When using JIRA integration:
+When using Jira integration:
 
 ```bash
-# ✅ Good - Use environment variables
+# ✅ Best - API token in the OS keyring, read by the hook when needed
+uvx keyring set nabla-hooks-jira your-email@example.com
 export JIRA_USER=your-email@example.com
-export JIRA_PASSWORD=your-api-token
-export JIRA_URL=https://your-domain.atlassian.net
+export JIRA_URL=https://your-domain.atlassian.net  # https only, plain http is refused
+
+# ✅ Good - Token from a secret manager (JIRA_PAT for Server / Data Center)
+export JIRA_API_TOKEN="$(secret-tool lookup service jira-cloud)"
 
 # ❌ Bad - Don't hardcode credentials
 JIRA_USER="user@example.com"  # In script files
@@ -89,6 +92,7 @@ export JIRA_CERT_PATH=/etc/ssl/certs/ca-certificates.crt
 ### 1. Dependency Security
 
 This project uses several dependencies. We:
+
 - Regularly update dependencies
 - Monitor security advisories
 - Use tools like Dependabot, Bandit, and Checkov
@@ -96,6 +100,7 @@ This project uses several dependencies. We:
 ### 2. Code Execution
 
 Git hooks execute code on your system. Be aware:
+
 - Hooks run with your user permissions
 - Review hooks before installation
 - Only install hooks from trusted sources
@@ -103,7 +108,8 @@ Git hooks execute code on your system. Be aware:
 ### 3. Sensitive Data
 
 Be careful not to expose sensitive data:
-- JIRA credentials
+
+- Jira credentials
 - API tokens
 - Internal URLs
 - Private repository information
@@ -147,6 +153,7 @@ When we receive a security bug report, we will:
 4. Release new versions as soon as possible
 
 We aim to:
+
 - Acknowledge reports within 48 hours
 - Provide fixes within 30 days for critical vulnerabilities
 - Provide fixes within 90 days for non-critical vulnerabilities
@@ -159,7 +166,7 @@ No security advisories have been published for this project yet.
 
 We would like to thank the following individuals for responsibly disclosing security vulnerabilities:
 
-*(No entries yet)*
+_(No entries yet)_
 
 ## Additional Resources
 
@@ -170,7 +177,8 @@ We would like to thank the following individuals for responsibly disclosing secu
 ## Contact
 
 For security-related questions or concerns, please contact:
-- **Email**: alban.andrieu@free.fr
+
+- **Email**: <alban.andrieu@free.fr>
 - **Gitter**: [nabla-hooks/Lobby](https://gitter.im/nabla-hooks/Lobby)
 
 ---
