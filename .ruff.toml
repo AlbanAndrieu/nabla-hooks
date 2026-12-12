@@ -55,6 +55,9 @@ max-complexity = 10
 "nabla/tools/*" = ["S602", "S607"]
 # Runs the hook under test with sys.executable and a fixed argv.
 "tests/test_crypto_tls_verify.py" = ["S603"]
+# Shared copy of the triage script (nabla-compose, fastapi-sample): fixed argv, no user input.
+"scripts/agent-pass-triage.py" = ["S603", "C901"]
+"tests/test_agent_pass_triage.py" = ["S603"]
 
 [format]
 line-ending = "lf"

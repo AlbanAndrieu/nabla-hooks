@@ -2,7 +2,7 @@
 
 # [![Nabla](https://nabla.albandrieu.com/assets/nabla/nabla-4.png)](https://github.com/AlbanAndrieu) nabla-hooks
 
-Nabla custom git hooks
+Nabla custom Git hooks
 
 [![License](http://img.shields.io/:license-apache-blue.svg?style=flat-square)](http://www.apache.org/licenses/LICENSE-2.0.html)
 [![Gitter](https://badges.gitter.im/nabla-hooks/Lobby.svg)](https://gitter.im/nabla-hooks/Lobby?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
@@ -20,7 +20,7 @@ This project provides custom Git hooks for code quality validation and is intend
 
 - **Git Branches Check**: Validates old stale and already merged branches
 - **Jenkinsfile Validation**: Checks Jenkinsfile syntax and formatting
-- **JIRA Integration**: Optional JIRA ticket validation in commit messages
+- **Jira Integration**: Optional Jira ticket validation in commit messages
 - **Pre-commit Hooks**: Integrates with the pre-commit framework
 
 ## Quick Start
@@ -74,56 +74,58 @@ We welcome contributions! Please see our [Contributing Guidelines](.github/CONTR
 
 For issues, feature requests, or questions, please use our [GitHub issue templates](.github/ISSUE_TEMPLATE/).
 
-# Table of contents
+## Table of contents
 
 <!-- markdown-link-check-disable -->
 
 // spell-checker:disable
 
+<!-- prettier-ignore-start -->
+
 <!-- toc -->
 
 - [Initialize](#initialize)
-  * [Development Setup](#development-setup)
-  * [Requirements](#requirements)
-    + [Runtime Requirements](#runtime-requirements)
-  * [Install nabla-hooks as a developer](#install-nabla-hooks-as-a-developer)
-  * [Install nabla-hooks to use it](#install-nabla-hooks-to-use-it)
-    + [Using Pip](#using-pip)
-    + [From Source](#from-source)
-    + [Add .pre-commit-config.yaml in your git project](#add-pre-commit-configyaml-in-your-git-project)
-    + [Using with OpenCommit (oco)](#using-with-opencommit-oco)
-    + [Override global environment variable](#override-global-environment-variable)
-    + [Local](#local)
-    + [Global](#global)
-  * [Package nabla-hooks as a developer](#package-nabla-hooks-as-a-developer)
-    + [Build a source distribution (a tar archive of all the files needed to build and install the package):](#build-a-source-distribution-a-tar-archive-of-all-the-files-needed-to-build-and-install-the-package)
-    + [Upload a source distribution](#upload-a-source-distribution)
-  * [Test nabla-hooks as a developer](#test-nabla-hooks-as-a-developer)
-    + [shell usage](#shell-usage)
-    + [versioneer](#versioneer)
-    + [Test](#test)
-    + [uv](#uv)
-- [Configure PyPI token for publishing](#configure-pypi-token-for-publishing)
-- [Check pyproject.toml for errors](#check-pyprojecttoml-for-errors)
-- [Lock dependencies without installing](#lock-dependencies-without-installing)
-  * [GitHub Workflows and CI/CD](#github-workflows-and-cicd)
-    + [Available Workflows](#available-workflows)
-    + [Workflow Requirements](#workflow-requirements)
-    + [Local CI Simulation](#local-ci-simulation)
-  * [Update README.md](#update-readmemd)
-  * [npm-groovy-lint groovy formatting for Jenkinsfile](#npm-groovy-lint-groovy-formatting-for-jenkinsfile)
-  * [Contributing](#contributing)
-  * [License](#license)
-  * [Support](#support)
-  * [Acknowledgments](#acknowledgments)
+- [Development Setup](#development-setup)
+- [Requirements](#requirements)
+  * [Runtime Requirements](#runtime-requirements)
+- [Install nabla-hooks as a developer](#install-nabla-hooks-as-a-developer)
+- [Install nabla-hooks to use it](#install-nabla-hooks-to-use-it)
+  * [Using Pip](#using-pip)
+  * [From Source](#from-source)
+  * [Add .pre-commit-config.yaml in your Git project](#add-pre-commit-configyaml-in-your-git-project)
+  * [Using with OpenCommit (oco)](#using-with-opencommit-oco)
+  * [Override global environment variable](#override-global-environment-variable)
+  * [Local](#local)
+  * [Global](#global)
+- [Package nabla-hooks as a developer](#package-nabla-hooks-as-a-developer)
+  * [Build a source distribution (a tar archive of all the files needed to build and install the package)](#build-a-source-distribution-a-tar-archive-of-all-the-files-needed-to-build-and-install-the-package)
+  * [Upload a source distribution](#upload-a-source-distribution)
+- [Test nabla-hooks as a developer](#test-nabla-hooks-as-a-developer)
+  * [shell usage](#shell-usage)
+  * [versioneer](#versioneer)
+  * [Test](#test)
+  * [uv](#uv)
+  * [Pdm](#pdm)
+- [GitHub Workflows and CI/CD](#github-workflows-and-cicd)
+  * [Available Workflows](#available-workflows)
+  * [Workflow Requirements](#workflow-requirements)
+  * [Local CI Simulation](#local-ci-simulation)
+- [Update README.md](#update-readmemd)
+- [npm-groovy-lint groovy formatting for Jenkinsfile](#npm-groovy-lint-groovy-formatting-for-jenkinsfile)
+- [Contribution guidelines](#contribution-guidelines)
+- [License](#license)
+- [Support](#support)
+- [Acknowledgments](#acknowledgments)
 
 <!-- tocstop -->
+
+<!-- prettier-ignore-end -->
 
 // spell-checker:enable
 
 <!-- markdown-link-check-enable -->
 
-# [Initialize](#table-of-contents)
+## [Initialize](#table-of-contents)
 
 ## Development Setup
 
@@ -143,7 +145,7 @@ This package requires the following to run:
 
 - Python >= 3.13
 - [pre-commit](http://pre-commit.com)
-- [jira](https://pypi.org/project/jira/) (optional, for JIRA integration)
+- [Jira](https://pypi.org/project/jira/) (optional, for Jira integration)
 
 See `pyproject.toml` (locked in `uv.lock`) for the complete list of Python dependencies.
 
@@ -167,9 +169,9 @@ uvx pip-audit  # dependency vulnerability audit
 
 `pip install git+https://github.com/AlbanAndrieu/nabla-hooks.git`
 
-### Add .pre-commit-config.yaml in your git project
+### Add .pre-commit-config.yaml in your Git project
 
-1. Create `.pre-commit-config.yaml` in your git project
+1. Create `.pre-commit-config.yaml` in your Git project
 
 Example `.pre-commit-config.yaml`:
 
@@ -179,29 +181,34 @@ repos:
     rev: v1.0.7
     hooks:
       - id: git-branches-check
-      - id: jira-check  # Validates commit messages contain JIRA tickets
+      - id: jira-check # Validates commit messages contain JIRA tickets
         stages: [commit-msg]
       # or, for GitHub Issues:
       # - id: github-issue-check
+      - id: issue-prefix # Prefixes the message with the branch issue (JIRA, Linear, GitHub)
 ```
+
+Install both hook types: `pre-commit install --hook-type prepare-commit-msg --hook-type commit-msg`.
 
 **GitHub Issue Check Hook**: Validates that commit messages reference a GitHub issue: `#123`, `owner/repo#123` or `GH-123`. Git comment lines are ignored. To accept both trackers, use `jira-check` with `args: [--tracker, any]`.
 
-The `get_msg` prepare-commit-msg helper also reads the issue from the branch name:
+The `issue-prefix` hook (`get_msg` prepare-commit-msg helper) reads the issue from the branch name:
 
-- `feature/PROJ-123`: JIRA, as before.
-- `feature/123-add-login`, `fix/GH-123` or `issue-123`: GitHub. It checks the issue with `gh issue view` (run `gh auth login` first), refuses closed issues (exit 3) and prefixes the message with `GH-123 : `. It uses `GH-` rather than `#` because git drops lines starting with `#`. Disable it with `--no-github` or `NABLA_GITHUB_ISSUES=false`.
-- `alban/eng-123-add-login` (Linear's default branch name) or `feature/ENG-123`: Linear, opt-in with `--linear` or `NABLA_LINEAR_ISSUES=true` because Linear and JIRA keys look alike. It checks the issue with the Linear API (`LINEAR_API_KEY`, a personal API key), refuses completed or canceled issues (exit 3) and prefixes the message with `ENG-123 : `, which Linear's GitHub integration links to the issue. To only require a Linear key in the message, `jira-check` already matches it.
+- `feature/PROJ-123`: Jira. It fetches the issue (one HTTPS request, `JIRA_TIMEOUT` seconds, 10 by default, no retry), refuses closed or done issues (exit 3) and prefixes the message with `PROJ-123 : <issue type>`. If Jira is unreachable or refuses the request, the message is left unchanged and the commit goes on. See [Authentication](#authentication).
+- `feature/123-add-login`, `fix/GH-123` or `issue-123`: GitHub. It checks the issue with `gh issue view` (run `gh auth login` first), refuses closed issues (exit 3) and prefixes the message with `GH-123 :`. It uses `GH-` rather than `#` because Git drops lines starting with `#`. Disable it with `--no-github` or `NABLA_GITHUB_ISSUES=false`.
+- `alban/eng-123-add-login` (Linear's default branch name) or `feature/ENG-123`: Linear, opt-in with `--linear` or `NABLA_LINEAR_ISSUES=true` because Linear and Jira keys look alike. It checks the issue with the Linear API (`LINEAR_API_KEY`, a personal API key), refuses completed or canceled issues (exit 3) and prefixes the message with `ENG-123 :`, which Linear's GitHub integration links to the issue. To only require a Linear key in the message, `jira-check` already matches it.
 
-**JIRA Check Hook**: Validates that commit messages contain JIRA ticket references (e.g., PROJ-123, TEST-456).
+**Jira Check Hook**: Validates that commit messages contain Jira ticket references (e.g., PROJ-123, TEST-456).
 
 Features:
+
 - Pattern matching: `[A-Z]{2,10}-[0-9]+` (customizable via `--pattern`)
 - Auto-skips merge, revert, fixup, and squash commits
-- No JIRA API access required - simple pattern validation
+- No Jira API access required - simple pattern validation
 - User-friendly error messages with examples
 
 Example valid commit messages:
+
 - `PROJ-123 Add new feature`
 - `[TEAM-456] Fix critical bug`
 - `ABC-789: Update documentation`
@@ -236,12 +243,12 @@ pre-commit try-repo . git-branches-check --verbose
 
 2. Install pre-commit hooks in your repository
 
-For commit-msg hooks (like JIRA check), also run:
+For commit-msg hooks (like Jira check), also run:
 `pre-commit install --hook-type commit-msg`
 
 3. enjoy it
 
-3. Run pre-commit on all files
+4. Run pre-commit on all files
 
 ```bash
 pre-commit run --all-files
@@ -278,7 +285,7 @@ oco config set OCO_API_KEY=<your_api_key>
 # oco config set OCO_MODEL=llama3:8b
 ```
 
-3. Install as a git hook (optional, if you want AI-generated messages by default):
+3. Install as a Git hook (optional, if you want AI-generated messages by default):
 
 ```bash
 oco hook set
@@ -304,25 +311,31 @@ The hook intelligently detects existing commit messages (from oco, manual entry,
 
 #### Authentication
 
-See [JIRA authentication documentation](https://jira.readthedocs.io/en/master/examples.html#authentication)
+See [Jira authentication documentation](https://jira.readthedocs.io/en/master/examples.html#authentication)
 
-##### Using username/password
+Credentials are read only when Jira must be queried (issue branch, issue not yet in the message), in this order:
+
+1. `JIRA_PAT`: personal access token (Jira Server / Data Center), sent as a bearer token. No user needed.
+2. `JIRA_USER` (or `GIT_USERNAME`) with, for the secret, `JIRA_API_TOKEN` (Jira Cloud API token), `JIRA_PASSWORD`, `GIT_PASSWORD`, then the OS keyring (`nabla-hooks-jira` service), then a prompt on the terminal.
+
+`JIRA_URL` must start with `https://`: the hook refuses to send credentials in clear. `JIRA_CERT_PATH` points to the CA bundle used to check the server certificate (system bundle by default).
+
+##### Jira Cloud: email and API token in the keyring
+
+Keep the token out of shell history and dotfiles by storing it in the OS keyring (GNOME Keyring, macOS Keychain, Windows Credential Locker):
 
 ```bash
-export JIRA_USER=aandrieu
-export JIRA_PASSWORD=XXX
-export JIRA_URL=https://localhost/jira
-export JIRA_CERT_PATH=/etc/ssl/certs/NABLA-CA-1.crt
-# Or use system CA bundle
-export JIRA_CERT_PATH=/etc/ssl/certs/ca-certificates.crt
+uvx keyring set nabla-hooks-jira alban.andrieu@free.fr  # prompts for the API token
+export JIRA_USER=alban.andrieu@free.fr
+export JIRA_URL=https://your-domain.atlassian.net
 ```
 
-##### Using email/token
+##### Jira Server / Data Center: personal access token
 
 ```bash
-export JIRA_USER=alban.andrieu@free.fr
-export JIRA_PASSWORD=XXX  # Your generated API token
+export JIRA_PAT="$(secret-tool lookup service jira)"  # or any secret manager
 export JIRA_URL=https://localhost/jira
+export JIRA_CERT_PATH=/etc/ssl/certs/NABLA-CA-1.crt
 ```
 
 ##### Jenkins authentication
@@ -335,7 +348,7 @@ export JENKINS_USER_TOKEN=XXX
 
 #### Git Hooks Templates
 
-See [implementing git hooks using Python](http://omerkatz.com/blog/2013/5/23/git-hooks-part-2-implementing-git-hooks-using-python)
+See [implementing Git hooks using Python](http://omerkatz.com/blog/2013/5/23/git-hooks-part-2-implementing-git-hooks-using-python)
 
 ### Local
 
@@ -380,7 +393,7 @@ git config --global init.templatedir /workspace/users/albandrieu30/nabla-hooks/
 
 See [setup.cfg documentation](http://sametmax.com/vive-setup-cfg-et-mort-a-pyproject-toml/)
 
-### Build a source distribution (a tar archive of all the files needed to build and install the package):
+### Build a source distribution (a tar archive of all the files needed to build and install the package)
 
 ```bash
 python -m build
@@ -410,6 +423,7 @@ python3 -m twine upload --repository nabla-hooks dist/* --verbose
 ```
 
 Published versions:
+
 - Production: [nabla-hooks on PyPI](https://pypi.org/project/nabla-hooks/1.0.7/)
 - Test: [nabla-hooks on Test PyPI](https://test.pypi.org/project/nabla-hooks/)
 
@@ -456,6 +470,7 @@ pytest --cache-clear --setup-show tests/test_package.py
 
 ### uv
 
+```bash
 # Configure PyPI token for publishing
 export UV_PUBLISH_TOKEN=${TWINE_PASSWORD}
 uv build && uv publish
@@ -504,6 +519,7 @@ This project uses GitHub Actions for continuous integration and deployment. The 
 ### Workflow Requirements
 
 All pull requests must pass:
+
 - ✅ Linting (flake8, pylint, bandit)
 - ✅ Tests (pytest with >30% coverage)
 - ✅ Code quality checks (SonarCloud)
@@ -549,7 +565,7 @@ git add README.md
 pre-commit run markdown-toc
 ```
 
-Check markdown syntax with [remark-lint](https://github.com/remarkjs/remark-lint#cli):
+Check Markdown syntax with [remark-lint](https://github.com/remarkjs/remark-lint#cli):
 
 ```bash
 npm run lint-md
@@ -565,7 +581,7 @@ npm-groovy-lint --format
 ll .groovylintrc.json
 ```
 
-## Contributing
+## Contribution guidelines
 
 Contributions are welcome! Please follow these guidelines:
 
