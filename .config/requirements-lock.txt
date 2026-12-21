@@ -296,7 +296,7 @@ pygments==2.21.0
     # via
     #   pytest
     #   rich
-pylint==4.2.0
+pylint==4.2.1
     # via pylint-junit
 pylint-junit==0.3.5
 pyproject-api==1.13.0
