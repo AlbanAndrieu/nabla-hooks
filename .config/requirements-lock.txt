@@ -26,7 +26,7 @@ argcomplete==3.7.2
     #   nox
 ast-serialize==0.13.1
     # via mypy
-astroid==4.4.1
+astroid==4.4.2
     # via pylint
 attrs==26.1.0
     # via
