@@ -91,7 +91,7 @@ email-validator==2.4.0
     #   fastapi
     #   pydantic
 fastapi==0.167.0
-fastapi-cli==0.0.34
+fastapi-cli==0.0.35
     # via fastapi
 fastapi-cloud-cli==0.29.2
     # via fastapi-cli
