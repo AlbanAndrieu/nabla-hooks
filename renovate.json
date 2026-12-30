@@ -14,20 +14,34 @@
 	},
 	"packageRules": [
 		{
+			"description": "Automerge patch and minor updates after checks, unless a later operational hold applies",
+			"matchUpdateTypes": ["minor", "patch"],
+			"automerge": true
+		},
+		{
 			"matchPackageNames": ["colorama"],
 			"schedule": "before 5am every wednesday"
 		},
 		{
 			"matchPackageNames": ["/^jira/"],
-			"groupName": "jira",
-			"automerge": true
+			"groupName": "jira"
 		},
 		{
 			"matchPackageNames": ["/^cryptography/"],
-			"groupName": "cryptography",
-			"automerge": true
+			"groupName": "cryptography"
+		},
+		{
+			"description": "Major and replacement updates require review",
+			"matchUpdateTypes": ["major", "replacement"],
+			"automerge": false,
+			"dependencyDashboardApproval": true
 		}
 	],
 	"rangeStrategy": "auto",
-	"ignorePaths": ["tests/**"]
+	"ignorePaths": ["tests/**"],
+	"pre-commit": { "enabled": true },
+	"automerge": false,
+	"automergeType": "pr",
+	"ignoreTests": false,
+	"platformAutomerge": false
 }
