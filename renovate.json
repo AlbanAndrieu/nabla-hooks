@@ -1,11 +1,6 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": [
-		"config:recommended",
-		"helpers:pinGitHubActionDigests",
-		":dependencyDashboard",
-		":semanticCommits"
-	],
+	"extends": ["config:recommended", "helpers:pinGitHubActionDigests", ":dependencyDashboard", ":semanticCommits"],
 	"timezone": "Europe/Paris",
 	"schedule": ["before 10am on monday", "after 3pm on friday"],
 	"lockFileMaintenance": {
@@ -13,6 +8,11 @@
 		"schedule": "after 10pm on sunday"
 	},
 	"packageRules": [
+		{
+			"description": "Automerge patch and minor updates after checks, unless a later operational hold applies",
+			"matchUpdateTypes": ["minor", "patch"],
+			"automerge": true
+		},
 		{
 			"matchPackageNames": ["colorama"],
 			"schedule": "before 5am every wednesday"
@@ -26,8 +26,18 @@
 			"matchPackageNames": ["/^cryptography/"],
 			"groupName": "cryptography",
 			"automerge": true
+		},
+		{
+			"description": "Major and replacement updates require review",
+			"matchUpdateTypes": ["major", "replacement"],
+			"automerge": false,
+			"dependencyDashboardApproval": true
 		}
 	],
 	"rangeStrategy": "auto",
-	"ignorePaths": ["tests/**"]
+	"ignorePaths": ["tests/**"],
+	"automerge": false,
+	"automergeType": "pr",
+	"ignoreTests": false,
+	"platformAutomerge": false
 }
