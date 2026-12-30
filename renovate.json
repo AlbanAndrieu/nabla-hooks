@@ -1,6 +1,11 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["config:recommended", "helpers:pinGitHubActionDigests", ":dependencyDashboard", ":semanticCommits"],
+	"extends": [
+		"config:recommended",
+		"helpers:pinGitHubActionDigests",
+		":dependencyDashboard",
+		":semanticCommits"
+	],
 	"timezone": "Europe/Paris",
 	"schedule": ["before 10am on monday", "after 3pm on friday"],
 	"lockFileMaintenance": {
@@ -19,13 +24,11 @@
 		},
 		{
 			"matchPackageNames": ["/^jira/"],
-			"groupName": "jira",
-			"automerge": true
+			"groupName": "jira"
 		},
 		{
 			"matchPackageNames": ["/^cryptography/"],
-			"groupName": "cryptography",
-			"automerge": true
+			"groupName": "cryptography"
 		},
 		{
 			"description": "Major and replacement updates require review",
@@ -36,6 +39,7 @@
 	],
 	"rangeStrategy": "auto",
 	"ignorePaths": ["tests/**"],
+	"pre-commit": { "enabled": true },
 	"automerge": false,
 	"automergeType": "pr",
 	"ignoreTests": false,
